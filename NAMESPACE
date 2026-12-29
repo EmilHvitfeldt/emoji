@@ -29,15 +29,17 @@ export(medal)
 export(moon)
 export(shape)
 export(zoo)
-importFrom(stringr,str_count)
-importFrom(stringr,str_detect)
-importFrom(stringr,str_extract)
-importFrom(stringr,str_extract_all)
-importFrom(stringr,str_locate)
-importFrom(stringr,str_locate_all)
-importFrom(stringr,str_match)
-importFrom(stringr,str_match_all)
-importFrom(stringr,str_replace)
-importFrom(stringr,str_replace_all)
-importFrom(stringr,str_subset)
-importFrom(stringr,str_which)
+importFrom(stringr,
+  str_count,
+  str_detect,
+  str_extract,
+  str_extract_all,
+  str_locate,
+  str_locate_all,
+  str_match,
+  str_match_all,
+  str_replace,
+  str_replace_all,
+  str_subset,
+  str_which
+)

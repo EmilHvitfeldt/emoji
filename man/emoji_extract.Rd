@@ -12,7 +12,7 @@ emoji_extract_all(string, simplify = FALSE)
 \arguments{
 \item{string}{Input vector.}
 
-\item{simplify}{see \code{\link[stringr:str_extract]{stringr::str_extract_all()}}}
+\item{simplify}{see \code{\link[stringr:str_extract_all]{stringr::str_extract_all()}}}
 }
 \value{
 A character vector
@@ -32,5 +32,5 @@ extracts <- emoji_extract(strings)
 all_extracts <- emoji_extract_all(strings)
 }
 \seealso{
-\code{\link[stringr:str_extract]{stringr::str_extract()}} and \code{\link[stringr:str_extract]{stringr::str_extract_all()}}
+\code{\link[stringr:str_extract]{stringr::str_extract()}} and \code{\link[stringr:str_extract_all]{stringr::str_extract_all()}}
 }
