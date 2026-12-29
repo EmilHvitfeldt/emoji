@@ -5,14 +5,14 @@
 \alias{emoji_keyword}
 \title{Emoji Keywords}
 \format{
-named list of characters with 7665 elements
+named list of characters with 7899 elements
 }
 \source{
-Unicode® Full Emoji Charts v16.0 - https://www.unicode.org/emoji/charts-16.0/full-emoji-list.html
+Unicode® Full Emoji Charts v18.0 - https://www.unicode.org/emoji/charts-18.0/full-emoji-list.html
 
-Unicode® Emoji Charts v16.0 - https://www.unicode.org/emoji/charts-16.0/emoji-list.html
+Unicode® Emoji Charts v18.0 - https://www.unicode.org/emoji/charts-18.0/emoji-list.html
 
-Unicode® Emoji Ordering, v16.0 - https://www.unicode.org/emoji/charts/emoji-ordering.txt#' @source \url{https://github.com/github/gemoji}
+Unicode® Emoji Ordering, v18.0 - https://www.unicode.org/emoji/charts/emoji-ordering.txt#' @source \url{https://github.com/github/gemoji}
 
 \url{https://github.com/muan/emojilib}
 }
