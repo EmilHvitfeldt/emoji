@@ -21,6 +21,11 @@ Useful links:
 \author{
 \strong{Maintainer}: Emil Hvitfeldt \email{emilhhvitfeldt@gmail.com} (\href{https://orcid.org/0000-0002-0679-1945}{ORCID})
 
+Authors:
+\itemize{
+  \item Emil Hvitfeldt \email{emilhhvitfeldt@gmail.com} (\href{https://orcid.org/0000-0002-0679-1945}{ORCID})
+}
+
 Other contributors:
 \itemize{
   \item Hadley Wickham \email{hadley@rstudio.com} (Data parsing code from hadley/emo) [contributor]
