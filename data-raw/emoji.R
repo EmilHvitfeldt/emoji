@@ -9,16 +9,22 @@ library(jsonlite)
 library(devtools)
 library(glue)
 
+emoji_version <- "18.0"
+
 download_emoji <- function() {
   if (!file.exists("data-raw/emoji_current")) {
     dir.create("data-raw/emoji_current")
   }
   download.file(
-    url = "https://www.unicode.org/emoji/charts-16.0/full-emoji-list.html",
+    url = glue(
+      "https://www.unicode.org/emoji/charts-{emoji_version}/full-emoji-list.html"
+    ),
     destfile = "data-raw/emoji_current/full-emoji-list.html"
   )
   download.file(
-    url = "https://www.unicode.org/emoji/charts-16.0/emoji-list.html",
+    url = glue(
+      "https://www.unicode.org/emoji/charts-{emoji_version}/emoji-list.html"
+    ),
     destfile = "data-raw/emoji_current/emoji-list.html"
   )
 }
@@ -28,20 +34,31 @@ download_tr51 <- function() {
   if (!file.exists("data-raw/tr51")) {
     dir.create("data-raw/tr51")
   }
-  download.file("https://www.unicode.org/emoji/charts/emoji-ordering.txt",
-                destfile = "data-raw/tr51/emoji-ordering.txt")
+  download.file(
+    "https://www.unicode.org/emoji/charts/emoji-ordering.txt",
+    destfile = "data-raw/tr51/emoji-ordering.txt"
+  )
 
-
-  download.file("https://www.unicode.org/Public/16.0.0/ucd/emoji/emoji-data.txt",
-                destfile = "data-raw/tr51/emoji-data.txt")
+  download.file(
+    glue(
+      "https://www.unicode.org/Public/{emoji_version}.0/ucd/emoji/emoji-data.txt"
+    ),
+    destfile = "data-raw/tr51/emoji-data.txt"
+  )
 
   files <- c("emoji-sequences.txt", "emoji-test.txt", "emoji-zwj-sequences.txt")
 
-  walk(files, ~ {
-    url <- glue("https://www.unicode.org/Public/emoji/16.0/{file}", file = .x)
-    dest <- glue("data-raw/tr51/{file}", file = .x)
-    download.file(url, destfile = dest)
-  })
+  walk(
+    files,
+    ~ {
+      url <- glue(
+        "https://www.unicode.org/Public/{emoji_version}.0/emoji/{file}",
+        file = .x
+      )
+      dest <- glue("data-raw/tr51/{file}", file = .x)
+      download.file(url, destfile = dest)
+    }
+  )
 }
 
 download_gemoji <- function() {
@@ -85,17 +102,37 @@ test <- read_lines("data-raw/tr51/emoji-test.txt") %>%
   ) %>%
   fill(group, subgroup) %>%
   filter(!str_detect(txt, "^#")) %>%
-  separate(txt, into = c("runes", "qualified", "description"), sep = "[;#]", extra = "merge") %>%
+  separate(
+    txt,
+    into = c("runes", "qualified", "description"),
+    sep = "[;#]",
+    extra = "merge"
+  ) %>%
   mutate_all(str_trim) %>%
-  separate(description, sep = " ", into = c("emoji", "name"), extra = "merge") %>%
+  separate(
+    description,
+    sep = " ",
+    into = c("emoji", "name"),
+    extra = "merge"
+  ) %>%
   mutate(name = str_remove(name, "^E*[0-9\\.]* "))
 
 ordering <- read_lines("data-raw/tr51/emoji-ordering.txt") %>%
   str_subset("^[^#].*;.*#.*") %>%
   tibble(txt = .) %>%
-  separate(txt, into = c("runes", "version", "description"), sep = "[;#]", extra = "merge") %>%
+  separate(
+    txt,
+    into = c("runes", "version", "description"),
+    sep = "[;#]",
+    extra = "merge"
+  ) %>%
   mutate_all(str_trim) %>%
-  separate(description, sep = " ", into = c("emoji", "name"), extra = "merge") %>%
+  separate(
+    description,
+    sep = " ",
+    into = c("emoji", "name"),
+    extra = "merge"
+  ) %>%
   select(-runes, -name)
 
 data1 <- left_join(test, ordering, by = "emoji") %>%
@@ -129,8 +166,14 @@ vendor_information <- function() {
   }
 
   vendors <- c(
-    vendor_apple = 4, vendor_google = 5, vendor_twitter = 6, vendor_one = 7,
-    vendor_facebook = 8, vendor_messenger = 9, vendor_samsung = 10, vendor_windows = 11
+    vendor_apple = 4,
+    vendor_google = 5,
+    vendor_twitter = 6,
+    vendor_one = 7,
+    vendor_facebook = 8,
+    vendor_messenger = 9,
+    vendor_samsung = 10,
+    vendor_windows = 11
   ) %>%
     map(vendor) %>%
     bind_cols()
@@ -167,11 +210,15 @@ keywords_information <- function() {
     # lines not needed
     filter(runes != "Code") %>%
     # expand category
-    mutate(category = case_when(id %in% category ~ id, TRUE ~ NA_character_)) %>%
+    mutate(
+      category = case_when(id %in% category ~ id, TRUE ~ NA_character_)
+    ) %>%
     fill(category) %>%
     filter(id != category) %>%
     # expand sub category
-    mutate(subcategory = case_when(id %in% subcategory ~ id, TRUE ~ NA_character_)) %>%
+    mutate(
+      subcategory = case_when(id %in% subcategory ~ id, TRUE ~ NA_character_)
+    ) %>%
     fill(subcategory) %>%
     filter(id != subcategory) %>%
     mutate(
@@ -205,7 +252,9 @@ parse_gemoji <- function() {
     unicode_version = map_chr(data, "unicode_version"),
     ios_version = map_chr(data, "ios_version")
   ) %>%
-    mutate(unicode_version = ifelse(unicode_version == "", NA, unicode_version)) %>%
+    mutate(
+      unicode_version = ifelse(unicode_version == "", NA, unicode_version)
+    ) %>%
     mutate_at(vars(ends_with("version")), as.numeric)
 
   gemoji
@@ -252,10 +301,14 @@ emojilib_tbl <- tibble(
 
 data5 <- left_join(data4, emojilib_tbl, by = "emoji") %>%
   mutate(
-    aliases = map2(aliases, emojilibname, ~ {
-      res <- c(.x, setdiff(.y, all_alias))
-      res[!is.na(res)]
-    }),
+    aliases = map2(
+      aliases,
+      emojilibname,
+      ~ {
+        res <- c(.x, setdiff(.y, all_alias))
+        res[!is.na(res)]
+      }
+    ),
     keywords = map2(keywords, emojilibkeyword, unique)
   ) %>%
   select(-emojilibname, -emojilibkeyword)
@@ -279,7 +332,10 @@ kw <- select(emojis, keywords, aliases) %>%
   filter(map_int(aliases, length) > 0) %>%
   mutate(
     aliases = map_chr(aliases, 1),
-    keywords = map(keywords, ~ data.frame(keywords = ., stringsAsFactors = FALSE))
+    keywords = map(
+      keywords,
+      ~ data.frame(keywords = ., stringsAsFactors = FALSE)
+    )
   ) %>%
   unnest(cols = c(keywords)) %>%
   group_by(keywords) %>%
