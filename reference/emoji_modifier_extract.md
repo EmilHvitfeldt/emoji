@@ -53,39 +53,38 @@ emoji_modifier_extract(waving_hands)
 set.seed(1234)
 emoji_sample <- sample(emojis$emoji, 10)
 emoji_sample
-#>  [1] "🤷🏽‍♀"       "👩🏾‍🦰"      "🏋️‍♀"          "🙇🏾‍♂"       "➡"          
-#>  [6] "🧑🏾‍🤝‍🧑🏻"  "🧎🏼‍♂‍➡"      "👨🏾‍❤‍💋‍👨🏿" "🤸🏻‍♂"       "🏃🏼‍♀‍➡"     
+#>  [1] "🤷🏼‍♂️"     "👨🏻‍🦲"    "🚣🏼‍♂"     "🙇"        "🪎"         "🧑🏿‍🫯‍🧑🏻"
+#>  [7] "🧎🏾‍♀‍➡"    "👭🏿"      "⛹🏾‍♀"      "🏃🏽‍➡"    
 
 emoji_modifier_extract(emoji_sample)
 #> [[1]]
-#> [1] "medium skin tone"
+#> [1] "medium-light skin tone"
 #> 
 #> [[2]]
-#> [1] "medium-dark skin tone" "red hair"             
+#> [1] "light skin tone" "bald"           
 #> 
 #> [[3]]
-#> NULL
+#> [1] "medium-light skin tone"
 #> 
 #> [[4]]
-#> [1] "medium-dark skin tone"
+#> NULL
 #> 
 #> [[5]]
 #> NULL
 #> 
 #> [[6]]
-#> [1] "medium-dark skin tone" "light skin tone"      
+#> [1] "dark skin tone"  "light skin tone"
 #> 
 #> [[7]]
-#> [1] "medium-light skin tone"
+#> [1] "medium-dark skin tone"
 #> 
 #> [[8]]
-#> [1] "man"                   "man"                   "medium-dark skin tone"
-#> [4] "dark skin tone"       
+#> [1] "dark skin tone"
 #> 
 #> [[9]]
-#> [1] "light skin tone"
+#> [1] "medium-dark skin tone"
 #> 
 #> [[10]]
-#> [1] "medium-light skin tone"
+#> [1] "medium skin tone"
 #> 
 ```

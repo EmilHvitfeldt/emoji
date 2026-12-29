@@ -1,12 +1,15 @@
 # Changelog
 
-## emoji (development version)
+## emoji 18.0.0
+
+- Updated data to include Emoji v18.0.
 
 ## emoji 16.0.0
 
 CRAN release: 2024-10-28
 
-- Updated data to include Emoji v16.0. (\$16)
+- Updated data to include Emoji v16.0.
+  ([\#16](https://github.com/EmilHvitfeldt/emoji/issues/16))
 - [`emoji()`](../reference/emoji.md) is now more relaxed about input.
   ([\#20](https://github.com/EmilHvitfeldt/emoji/issues/20))
 - Added [`emoji_replace_name()`](../reference/emoji_replace_name.md) to
